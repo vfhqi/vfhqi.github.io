@@ -1,12 +1,12 @@
 {
-  "version": "2026-11-11.2",
-  "note": "What the Offline Page saves. Each source is one GitHub repository; 'include' lists file paths or folder prefixes inside it; 'exclude' removes prefixes; 'linked' adds the files a page links to inside a folder, minus 'skip'. Edit this file to change what is saved; no other change is needed. 'also_save' lists other-site files the pages use (the companion pages' fonts); they are saved through the offline helper.",
+  "version": "2026-12-11.1",
+  "note": "What the Offline Page saves. Each source is one GitHub repository; 'include' lists file paths or folder prefixes inside it; 'exclude' removes prefixes; 'linked' adds the files a page links to inside a folder, minus 'skip'. Edit this file to change what is saved; no other change is needed. 'also_save' lists other-site files the pages use (the companion pages' fonts); they are saved through the offline helper. 'focus' adds, for the stocks in offline-focus-stocks.json (worked out by scripts/pipeline/offline_focus_stocks.py), the files in their folder whose names match 'pattern'.",
   "skip_files": "\\.(py|md|sh|bat|ps1)$|\\.bak|/\\.|^\\.",
   "groups": [
     {
       "id": "md",
       "name": "Master Dashboard",
-      "what": "The main page, every stock's Per‑stock Chart, the valuation charts and the Multi‑stock Dashboard",
+      "what": "The main page, every stock's Per‑stock Chart, the valuation charts and the Multi‑stock Dashboard; and, for every stock with Capital Deployment Priority Very High or High or in a saved filter set of the IG ‑ All Possible Triggers page (and for 14 days after), its four main research reports (Change Forces, Business Foundation, Risks, Leadership Foundation) and its Earnings Reviews",
       "open": "/master/"
     },
     {
@@ -129,6 +129,16 @@
       "include": [
         "experiments/industry-and-sector-share-price-drivers-"
       ]
+    },
+    {
+      "repo": "repository",
+      "base": "/repository/",
+      "group": "md",
+      "focus": {
+        "folder": "memos/",
+        "pattern": "^report-(cf|bf|rk|lf|er)(--[^/]*)?\\.html$"
+      },
+      "_why": "Richard, 11-Dec-2026: the main 4 research reports and any Earnings Reviews of his High and Very High priority stocks and of the stocks in his saved filter sets, saved when he syncs the Master Dashboard (projects/SA - Master Dashboard D-OFFLINE-FOCUS-1)"
     }
   ],
   "also_save": [
